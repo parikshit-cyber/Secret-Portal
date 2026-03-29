@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* ── Design Tokens: Obsidian Void Protocol [REL-3D] ── */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+}
+
+:root {
+  /* The Void (Backgrounds) */
+  --void-bg: #0d0d0f;
+  --void-surface: #131315;
+  --void-panel: #18181b;
+  --void-elevated: #212124;
+  
+  /* The Emissions (Accents) */
+  --pulse-cyan: #00f0ff;
+  --pulse-cyan-dim: #008a93;
+  --pulse-red: #ff003c;
+  --pulse-red-dim: #930022;
+  
+  /* Interface Text */
+  --intel-white: #f8fafc;
+  --intel-dim: #94a3b8;
+  --intel-muted: #475569;
+  
+  /* Glows & HUD */
+  --hud-glow-cyan: 0 0 30px rgba(0, 240, 255, 0.2), 0 0 80px rgba(0, 240, 255, 0.05);
+  --hud-glow-red: 0 0 30px rgba(255, 0, 60, 0.2), 0 0 80px rgba(255, 0, 60, 0.05);
+  
+  --font-command: 'Space Grotesk', system-ui, sans-serif;
+  
+  --background: var(--void-bg);
+  --foreground: var(--intel-white);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-nx-cyan: var(--pulse-cyan);
+  --color-nx-red: var(--pulse-red);
+  --color-nx-panel: var(--void-panel);
+  --color-nx-surface: var(--void-surface);
+  --color-nx-text: var(--intel-white);
+  --color-nx-text-dim: var(--intel-dim);
+  --font-display: var(--font-command);
+  --font-body: var(--font-command);
+  --font-mono: var(--font-command);
+}
+
+/* ── Base ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { 
+  height: 100%; 
+  overflow: hidden; 
+  background: var(--void-bg);
+  color: var(--intel-white);
+  font-family: var(--font-command);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 3D Obsidian Layering (Tonal Stacking) ── */
+/* NO 1px BORDERS ALLOWED */
+
+.obsidian-layer-1 { background: var(--void-surface); }
+.obsidian-layer-2 { background: var(--void-panel); }
+.obsidian-layer-3 { background: var(--void-elevated); }
+
+.glass-hologram {
+  background: rgba(19, 19, 21, 0.4);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  /* Top-edge highlight to simulate 3D light */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+}
+
+.hud-panel {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hud-panel:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--hud-glow-cyan);
+}
+
+/* ── Atmospheric Data Dust ── */
+.void-environment {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.03) 0%, transparent 70%),
+    radial-gradient(circle at 20% 80%, rgba(255, 0, 60, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.data-dust::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background-image: 
+    radial-gradient(1px 1px at 25px 25px, rgba(255, 255, 255, 0.1) 100%, transparent 0),
+    radial-gradient(1px 1px at 75px 75px, rgba(255, 255, 255, 0.05) 100%, transparent 0);
+  background-size: 150px 150px;
+  animation: voidDrift 120s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes voidDrift {
+  from { transform: rotate(0deg) translateZ(0); }
+  to { transform: rotate(360deg) translateZ(0); }
+}
+
+/* ── Interactive Elements ── */
+.btn-tactical {
+  font-family: var(--font-command);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, var(--pulse-cyan), var(--pulse-cyan-dim));
+  color: var(--void-bg);
+}
+
+.btn-cyan:hover {
+  filter: brightness(1.2);
+  box-shadow: 0 0 30px var(--pulse-cyan);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--pulse-cyan);
+}
+
+/* ── Glitch / Scanlines ── */
+.scanline {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 2px;
+  background: rgba(0, 240, 255, 0.1);
+  opacity: 0.5;
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void-bg); }
+::-webkit-scrollbar-thumb { 
+  background: var(--intel-muted); 
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--pulse-cyan); }
+
+/* ── Animations ── */
+.animate-flicker {
+  animation: flicker 0.15s ease-in-out;
+}
+
+@keyframes flicker {
+  0% { opacity: 0; }
+  10% { opacity: 0.5; }
+  20% { opacity: 0.1; }
+  30% { opacity: 1; }
+  40% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.perspective-1000 { perspective: 1000px; }
+.rotate-y-12 { transform: rotateY(12deg); }
+.preserve-3d { transform-style: preserve-3d; }
+
+/* ── Advanced CRT & HUD FX ── */
+.crt-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 240, 255, 0.05) 50%
+  ), linear-gradient(
+    90deg, 
+    rgba(255, 0, 0, 0.01), 
+    rgba(0, 255, 0, 0.01), 
+    rgba(0, 0, 255, 0.01)
+  );
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.neural-grid {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+}
+
+.chromatic-aberration {
+  text-shadow: 
+    2px 0 0 rgba(255, 0, 60, 0.3), 
+    -2px 0 0 rgba(0, 240, 255, 0.3);
+}
+
+.glitch-flicker {
+  animation: hudFlicker 0.1s infinite;
+}
+
+@keyframes hudFlicker {
+  0% { opacity: 0.98; }
+  50% { opacity: 1; }
+  100% { opacity: 0.99; }
+}
+
+/* ── Refined 3D Cards ── */
+.card-advanced-3d {
+  background: var(--void-surface);
+  box-shadow: 
+    0 10px 30px rgba(0,0,0,0.5),
+    inset 0 0 0 1px rgba(255,255,255,0.03);
+  transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card-advanced-3d:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-2deg);
+  box-shadow: 
+    0 30px 60px rgba(0,0,0,0.8),
+    inset 0 0 0 1px rgba(0,240,255,0.2);
+}
+
+/* ── Typography Fixed ── */
+.font-command { font-family: var(--font-command); }
+.font-display { font-family: var(--font-command); font-weight: 700; }
+
